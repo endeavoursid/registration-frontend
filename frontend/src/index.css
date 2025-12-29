@@ -1,0 +1,24 @@
+/* Your global styles (Tailwind CDN handles the utility classes) */
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+}
+.stack-sans {
+  font-family: "Stack Sans Headline", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+@layer base {
+  .font-poppins {
+    font-family: 'Poppins', sans-serif;
+  }
+   .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+}
+.bg-blur::before {
+  background-image: var(--bg-img);
+}
