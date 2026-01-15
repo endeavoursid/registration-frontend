@@ -8,6 +8,7 @@ import image_tab from "../assets/event_tab.jpg";
 import image_mobile from "../assets/event_mobile.jpg";
 import FloatingInput from "../components/FloatingInput"
 import { FaHeadphones } from "react-icons/fa6";
+import { getEventKey } from "../utils/eventKey.js";
 
 
 
@@ -189,30 +190,31 @@ useEffect(() => {
 
   const handleSubmit = async () => {
   try {
-    const payload = {
-      event_id: eventId, // ✅ always sent
-      attending: attendingNames.map((name, i) => ({
-        name,
-        phone: attendingPhones[i],
-      })),
-      might: mightNames.map((name, i) => ({
-        name,
-        phone: mightPhones[i],
-      })),
-      cant: cantAttend
-        ? [
-            {
-              name: cantNames[0],
-              phone: cantPhones[0],
-            },
-          ]
-        : [],
-    };
+   const payload = {
+  event_id: eventId,
+  attending: attendingNames.map((name, i) => ({
+    name: name.trim(),
+    phone: (attendingPhones[i] || "").trim(),
+  })),
+  might: mightNames.map((name, i) => ({
+    name: name.trim(),
+    phone: (mightPhones[i] || "").trim(),
+  })),
+  cant: cantAttend && cantNames[0] && cantPhones[0] ? [{
+    name: cantNames[0].trim(),
+    phone: cantPhones[0].trim(),
+  }] : [],
+};
+
 
     const res = await fetch("/api/registration", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+     headers: {
+    "Content-Type": "application/json",
+    "x-event-key": getEventKey(),
+  },
       body: JSON.stringify(payload),
+      
     });
 
     const data = await res.json();
